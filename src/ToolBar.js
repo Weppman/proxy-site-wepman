@@ -1,6 +1,4 @@
 import CardNav from './react-bits/CardNav'
-import logo from './logo.svg';
-
 const Toolbar = () => {
   const items = [
     {
@@ -35,6 +33,7 @@ const Toolbar = () => {
 
   return (
     <CardNav
+
       logo={logo}
       logoAlt="Company Logo"
       items={items}

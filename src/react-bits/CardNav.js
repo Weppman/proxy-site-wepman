@@ -1,3 +1,4 @@
+
 import React, { useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
 import { GoArrowUpRight } from 'react-icons/go';
@@ -20,9 +21,11 @@ const CardNav = ({
   const navRef = useRef(null);
   const cardsRef = useRef([]);
   const tlRef = useRef(null);
+
   const { isSignedIn } = useUser();
 
   const calculateHeight = useCallback(() => {
+
     const navEl = navRef.current;
     if (!navEl) return 260;
 
@@ -55,9 +58,11 @@ const CardNav = ({
       }
     }
     return 260;
+
   }, []);
 
   const createTimeline = useCallback(() => {
+
     const navEl = navRef.current;
     if (!navEl) return null;
 
@@ -75,7 +80,9 @@ const CardNav = ({
     tl.to(cardsRef.current, { y: 0, opacity: 1, duration: 0.4, ease, stagger: 0.08 }, '-=0.1');
 
     return tl;
+
   }, [calculateHeight, ease]);
+
 
   useLayoutEffect(() => {
     const tl = createTimeline();
@@ -85,7 +92,9 @@ const CardNav = ({
       tl?.kill();
       tlRef.current = null;
     };
+
   }, [createTimeline, items]);
+
 
   useLayoutEffect(() => {
     const handleResize = () => {
@@ -112,7 +121,9 @@ const CardNav = ({
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
+
   }, [isExpanded, calculateHeight, createTimeline]);
+
 
   const toggleMenu = () => {
     const tl = tlRef.current;
@@ -147,6 +158,7 @@ const CardNav = ({
             <div className="hamburger-line" />
             <div className="hamburger-line" />
           </div>
+
 
           <div className="logo-container">
             <img src={logo} alt={logoAlt} className="logo" />
@@ -184,6 +196,7 @@ const CardNav = ({
               </SignInButton>
             )}
           </div>
+
         </div>
 
         <div className="card-nav-content" aria-hidden={!isExpanded}>

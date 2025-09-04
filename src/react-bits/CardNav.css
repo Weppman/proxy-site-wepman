@@ -27,7 +27,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 60px;
+  height: 45px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -81,6 +81,7 @@
   height: 28px;
 }
 
+
 .card-nav-cta-button {
   background-color: #111;
   color: white;
@@ -101,7 +102,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 60px;
+
+  top: 75px;
+
   bottom: 0;
   padding: 0.5rem;
   display: flex;
@@ -179,8 +182,10 @@
   }
 
   .card-nav-cta-button {
-    display: none;
+
+    order: 3;
   }
+
 
   .card-nav-content {
     flex-direction: column;

@@ -90,7 +90,6 @@ function App() {
       {/* Foreground Page Content */}
       <div className="page-content">
         <Toolbar/>
-
       </div>
     </div>
   );
