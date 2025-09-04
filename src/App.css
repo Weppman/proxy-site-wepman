@@ -1,0 +1,26 @@
+/* App.css */
+
+.App {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Background grid styling */
+.background-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none; /* So it doesn’t interfere with UI */
+}
+
+/* Content layer styling */
+.page-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  color: white; /* Assuming the background is dark */
+}
