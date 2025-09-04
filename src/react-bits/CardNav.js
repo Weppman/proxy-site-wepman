@@ -171,7 +171,6 @@ const CardNav = ({
           >
             {isSignedIn ? (
               <UserButton
-                afterSignOutUrl="/"
                 appearance={{
                   elements: {
                     userButtonPopoverCard: { backgroundColor: baseColor },
@@ -183,6 +182,7 @@ const CardNav = ({
               <SignInButton mode="modal">
                 <button
                   type="button"
+                  classname="card-nav-cta-button"
                   style={{
                     backgroundColor: 'transparent',
                     border: 'none',
