@@ -4,7 +4,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: 90%;
-  max-width: 800px;
+  max-width: 1800px;
   z-index: 99;
   box-sizing: border-box;
 }
@@ -81,7 +81,6 @@
   height: 28px;
 }
 
-
 .card-nav-cta-button {
   background-color: #111;
   color: white;
@@ -92,6 +91,11 @@
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.3s ease;
+
+  /* Center content */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .card-nav-cta-button:hover {
@@ -102,9 +106,7 @@
   position: absolute;
   left: 0;
   right: 0;
-
   top: 75px;
-
   bottom: 0;
   padding: 0.5rem;
   display: flex;
@@ -167,25 +169,36 @@
   }
 
   .card-nav-top {
+    position: relative;
+    height: 60px;
     padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
   }
 
   .hamburger-menu {
-    order: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   .logo-container {
     position: static;
     transform: none;
-    order: 1;
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
   }
 
   .card-nav-cta-button {
-
-    order: 3;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-
 
   .card-nav-content {
     flex-direction: column;
