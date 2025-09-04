@@ -1,5 +1,4 @@
 import CardNav from './react-bits/CardNav'
-
 const Toolbar = () => {
   const items = [
     {
@@ -34,6 +33,9 @@ const Toolbar = () => {
 
   return (
     <CardNav
+
+      logo={logo}
+      logoAlt="Company Logo"
       items={items}
       baseColor="#fff"
       menuColor="#000"

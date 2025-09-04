@@ -68,6 +68,19 @@
   transform: translateY(-4px) rotate(-45deg);
 }
 
+.logo-container {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.logo {
+  height: 28px;
+}
+
 
 .card-nav-cta-button {
   background-color: #111;
@@ -89,7 +102,9 @@
   position: absolute;
   left: 0;
   right: 0;
+
   top: 75px;
+
   bottom: 0;
   padding: 0.5rem;
   display: flex;
@@ -167,6 +182,7 @@
   }
 
   .card-nav-cta-button {
+
     order: 3;
   }
 

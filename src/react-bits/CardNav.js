@@ -1,10 +1,13 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+
+import React, { useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
-// use your own icon import if react-icons is not available
 import { GoArrowUpRight } from 'react-icons/go';
+import { useUser, SignInButton, UserButton } from '@clerk/clerk-react';
 import './CardNav.css';
 
 const CardNav = ({
+  logo,
+  logoAlt = 'Logo',
   items,
   className = '',
   ease = 'power3.out',
@@ -19,7 +22,10 @@ const CardNav = ({
   const cardsRef = useRef([]);
   const tlRef = useRef(null);
 
-  const calculateHeight = () => {
+  const { isSignedIn } = useUser();
+
+  const calculateHeight = useCallback(() => {
+
     const navEl = navRef.current;
     if (!navEl) return 260;
 
@@ -52,9 +58,11 @@ const CardNav = ({
       }
     }
     return 260;
-  };
 
-  const createTimeline = () => {
+  }, []);
+
+  const createTimeline = useCallback(() => {
+
     const navEl = navRef.current;
     if (!navEl) return null;
 
@@ -72,7 +80,9 @@ const CardNav = ({
     tl.to(cardsRef.current, { y: 0, opacity: 1, duration: 0.4, ease, stagger: 0.08 }, '-=0.1');
 
     return tl;
-  };
+
+  }, [calculateHeight, ease]);
+
 
   useLayoutEffect(() => {
     const tl = createTimeline();
@@ -82,8 +92,9 @@ const CardNav = ({
       tl?.kill();
       tlRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ease, items]);
+
+  }, [createTimeline, items]);
+
 
   useLayoutEffect(() => {
     const handleResize = () => {
@@ -110,8 +121,9 @@ const CardNav = ({
 
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isExpanded]);
+
+  }, [isExpanded, calculateHeight, createTimeline]);
+
 
   const toggleMenu = () => {
     const tl = tlRef.current;
@@ -147,13 +159,44 @@ const CardNav = ({
             <div className="hamburger-line" />
           </div>
 
-          <button
-            type="button"
+
+          <div className="logo-container">
+            <img src={logo} alt={logoAlt} className="logo" />
+          </div>
+
+          {/* User Account Button */}
+          <div
             className="card-nav-cta-button"
-            style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
+            style={{ backgroundColor: buttonBgColor, color: buttonTextColor, cursor: 'pointer' }}
           >
-            Get Started
-          </button>
+            {isSignedIn ? (
+              <UserButton
+                afterSignOutUrl="/"
+                appearance={{
+                  elements: {
+                    userButtonPopoverCard: { backgroundColor: baseColor },
+                    userButton: { color: buttonTextColor },
+                  },
+                }}
+              />
+            ) : (
+              <SignInButton mode="modal">
+                <button
+                  type="button"
+                  style={{
+                    backgroundColor: 'transparent',
+                    border: 'none',
+                    color: buttonTextColor,
+                    cursor: 'pointer',
+                    fontSize: '1rem',
+                  }}
+                >
+                  Log In
+                </button>
+              </SignInButton>
+            )}
+          </div>
+
         </div>
 
         <div className="card-nav-content" aria-hidden={!isExpanded}>

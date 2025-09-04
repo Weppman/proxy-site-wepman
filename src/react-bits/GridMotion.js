@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import './GridMotion.css';
 
@@ -7,7 +7,7 @@ const GridMotion = ({ items = [], gradientColor = 'black' }) => {
   const rowRefs = useRef([]);
   const mouseXRef = useRef(window.innerWidth / 2);
 
-  const totalItems = 28;
+  const totalItems = 20;
   const defaultItems = Array.from({ length: totalItems }, (_, index) => `Item ${index + 1}`);
   const combinedItems = items.length > 0 ? items.slice(0, totalItems) : defaultItems;
 
@@ -58,19 +58,24 @@ const GridMotion = ({ items = [], gradientColor = 'black' }) => {
       >
         <div className="gridMotion-container">
           {[...Array(4)].map((_, rowIndex) => (
-            <div key={rowIndex} className="row" ref={el => (rowRefs.current[rowIndex] = el)}>
+            <div
+              key={rowIndex}
+              className="row"
+              ref={el => (rowRefs.current[rowIndex] = el)}
+            >
               {[...Array(7)].map((_, itemIndex) => {
                 const content = combinedItems[rowIndex * 7 + itemIndex];
+
                 return (
                   <div key={itemIndex} className="row__item">
                     <div className="row__item-inner" style={{ backgroundColor: '#111' }}>
                       {typeof content === 'string' && content.startsWith('http') ? (
                         <div
                           className="row__item-img"
-                          style={{
-                            backgroundImage: `url(${content})`
-                          }}
-                        ></div>
+                          style={{ backgroundImage: `url(${content})` }}
+                        />
+                      ) : React.isValidElement(content) ? (
+                        content
                       ) : (
                         <div className="row__item-content">{content}</div>
                       )}
