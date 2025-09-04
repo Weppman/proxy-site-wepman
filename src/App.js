@@ -9,27 +9,10 @@ function App() {
 
 
   useEffect(() => {
-    const baseItems = [
-      <div key="jsx-item-1"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-2"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-3"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-4"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-5"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-6"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-7"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-8"></div>,
-      'RANDOM_CARD',
-      <div key="jsx-item-9"></div>,
-      'RANDOM_CARD',
-      
-    ];
+
+      const totalItems = 20;
+      const baseItems = Array(totalItems).fill('RANDOM_CARD');
+
 
       const fetchRandomCardImage = async (retries = 5) => {
       if (retries === 0) return null; // Stop retrying after 5 attempts
