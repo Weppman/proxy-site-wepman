@@ -85,11 +85,12 @@ function App() {
         <GridMotion items={itemsWithImages} />
       </div>
 
+      
+
       {/* Foreground Page Content */}
       <div className="page-content">
         <Toolbar/>
-        <h1>Welcome to My MTG Proxy Site</h1>
-        <p>This is some example foreground content layered on top of the animated grid.</p>
+
       </div>
     </div>
   );
