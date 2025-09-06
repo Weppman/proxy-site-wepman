@@ -89,11 +89,10 @@ const CardNav = ({
     tlRef.current = tl;
 
     return () => {
-      tl?.kill();
-      tlRef.current = null;
+      // Instead of kill, just clear callbacks
+      tl?.eventCallback('onReverseComplete', null);
     };
-
-  }, [createTimeline, items]);
+  }, [createTimeline]);
 
 
   useLayoutEffect(() => {

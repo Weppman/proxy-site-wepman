@@ -1,4 +1,5 @@
-import CardNav from './react-bits/CardNav'
+import CardNav from './react-bits/CardNav';
+
 const Toolbar = () => {
   const items = [
     {
@@ -6,17 +7,17 @@ const Toolbar = () => {
       bgColor: "#0D0716",
       textColor: "#fff",
       links: [
-        { label: "Company", ariaLabel: "About Company" },
-        { label: "Careers", ariaLabel: "About Careers" }
+        { label: "Company", ariaLabel: "About Company", href: "/about/company" },
+        { label: "Careers", ariaLabel: "About Careers", href: "/about/careers" }
       ]
     },
     {
-      label: "Projects", 
+      label: "Order", 
       bgColor: "#170D27",
       textColor: "#fff",
       links: [
-        { label: "Featured", ariaLabel: "Featured Projects" },
-        { label: "Case Studies", ariaLabel: "Project Case Studies" }
+        { label: "Select Cards", ariaLabel: "Area Too Select Cards for printing", href: "/projects/featured" },
+        { label: "Case Studies", ariaLabel: "Project Case Studies", href: "/projects/case-studies" }
       ]
     },
     {
@@ -24,12 +25,11 @@ const Toolbar = () => {
       bgColor: "#271E37", 
       textColor: "#fff",
       links: [
-        { label: "Email", ariaLabel: "Email us" },
-        { label: "Twitter", ariaLabel: "Twitter" },
-        { label: "LinkedIn", ariaLabel: "LinkedIn" }
+        { label: "Email", ariaLabel: "Email us", href: "/contact/email" },
+        { label: "Twitter", ariaLabel: "Twitter", href: "/contact/twitter" },
+        { label: "LinkedIn", ariaLabel: "LinkedIn", href: "/contact/linkedin" }
       ]
     }
-
   ];
 
   return (

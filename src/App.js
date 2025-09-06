@@ -2,96 +2,62 @@ import './App.css';
 import GridMotion from './react-bits/GridMotion';
 import Toolbar from './ToolBar';
 import { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { populateRandomCards } from './utility-classes/cardFetcher';
+import DecklistPage  from './card-display-page/cardDisplayPage'
+
+
+// Example pages
+const AboutCompany = () => <h1>About Company</h1>;
+const AboutCareers = () => <h1>About Careers</h1>;
+const CaseStudies = () => <h1>Case Studies</h1>;
+const ContactEmail = () => <h1>Email Us</h1>;
+const ContactTwitter = () => <h1>Twitter</h1>;
+const ContactLinkedIn = () => <h1>LinkedIn</h1>;
 
 function App() {
   const [itemsWithImages, setItemsWithImages] = useState([]);
 
-  // Improved fetch with retries to get a card image
-
-
   useEffect(() => {
-
-      const totalItems = 20;
-      const baseItems = Array(totalItems).fill('RANDOM_CARD');
-
-
-      const fetchRandomCardImage = async (retries = 5) => {
-      if (retries === 0) return null; // Stop retrying after 5 attempts
-
-      try {
-        const res = await fetch('https://api.scryfall.com/cards/random');
-        const data = await res.json();
-
-        // Try image_uris or card_faces image
-        const imageUrl =
-          data.image_uris?.normal ||
-          data.card_faces?.[0]?.image_uris?.normal ||
-          null;
-
-        if (imageUrl) {
-          return imageUrl;
-        } else {
-          // Retry if no image found
-          return await fetchRandomCardImage(retries - 1);
-        }
-      } catch (error) {
-        // Retry on fetch error
-        return await fetchRandomCardImage(retries - 1);
-      }
-    };
-
-    const populateRandomCards = async () => {
-      const updated = await Promise.all(
-        baseItems.map(async (item, index) => {
-          if (item === 'RANDOM_CARD') {
-            const imgUrl = await fetchRandomCardImage();
-            if (imgUrl) {
-              return (
-                <img
-                  key={`img-${index}`}
-                  src={imgUrl}
-                  alt="Random MTG Card"
-                  style={{ maxWidth: '100%', borderRadius: '8px' }}
-                />
-              );
-            } else {
-              // Fallback if no image after retries
-              return (
-                <div
-                  key={`img-fallback-${index}`}
-                  style={{
-                    width: '150px',
-                    height: '210px',
-                    backgroundColor: '#444',
-                    borderRadius: '8px',
-                  }}
-                />
-              );
-            }
-          }
-          return item;
-        })
-      );
+    const loadCards = async () => {
+      const updated = await populateRandomCards(20);
       setItemsWithImages(updated);
     };
-
-    populateRandomCards();
+    loadCards();
   }, []);
 
   return (
-    <div className="App">
-      {/* Background Grid */}
-      <div className="background-grid">
-        <GridMotion items={itemsWithImages} />
-      </div>
+    <Router>
+      <div className="App">
+        {/* Background Grid */}
+        <div className="background-grid">
+          <GridMotion items={itemsWithImages} />
+        </div>
 
-      
+        {/* Foreground Content */}
+        <div className="page-content">
+          <Toolbar />
 
-      {/* Foreground Page Content */}
-      <div className="page-content">
-        <Toolbar/>
+          <Routes>
+            {/* About */}
+            <Route path="/about/company" element={<AboutCompany />} />
+            <Route path="/about/careers" element={<AboutCareers />} />
+
+            {/* Projects */}
+            <Route path="/projects/featured" element={<DecklistPage />} />
+            <Route path="/projects/case-studies" element={<CaseStudies />} />
+
+            {/* Contact */}
+            <Route path="/contact/email" element={<ContactEmail />} />
+            <Route path="/contact/twitter" element={<ContactTwitter />} />
+            <Route path="/contact/linkedin" element={<ContactLinkedIn />} />
+
+            {/* Default */}
+            <Route path="*" element={<h1>Welcome to Homepage</h1>} />
+          </Routes>
+        </div>
       </div>
-    </div>
+    </Router>
   );
 }
 

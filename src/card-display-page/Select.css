@@ -1,0 +1,26 @@
+/* Select container */
+.select {
+  width: 100%;       /* makes dropdown fill card width */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 10px; /* slightly bigger padding */
+  font-size: 1rem;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+
+/* Option items */
+.select option {
+  padding: 5px;
+}
+
+/* Optional wrapper if needed for alignment */
+.select-trigger {
+  display: block;
+  width: 100%;
+}
+
+.select-content {
+  display: block;
+}
