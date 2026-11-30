@@ -1,70 +1,130 @@
-# Getting Started with Create React App
+# Proxy Site
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web app for building **Magic: The Gathering proxy sheets**. Paste a decklist, and the site finds every card on [Scryfall](https://scryfall.com), shows you the highest-quality artwork, and lets you pick which printing (set) you want for each card.
 
-## Available Scripts
+Built with React, card data from the Scryfall API, and sign-in through Clerk.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Decklist parser:** paste a list in the usual formats (`4 Lightning Bolt`, `1x Sol Ring`, `Island:3`) and each card is found with Scryfall's fuzzy name search, so small typos still match.
+- **Printing picker:** every card shows a dropdown of all its printings. Printings with the best images (PNG, then large, then normal) are listed first.
+- **Animated card background:** the home page is a moving grid of random MTG cards fetched live from Scryfall.
+- **Animated navigation:** an expanding card-style nav bar built with GSAP.
+- **Authentication (in progress):** Clerk is set up, and sign-in, user context and dashboard components are written but not yet added to the routes.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+| Area | Tools |
+|------|-------|
+| Framework | React 19 (Create React App / `react-scripts` 5) |
+| Routing | React Router 7 |
+| Animation | GSAP |
+| Auth | Clerk (`@clerk/clerk-react`) |
+| Card data | [Scryfall API](https://scryfall.com/docs/api) |
+| UI components | [React Bits](https://reactbits.dev) (`CardNav`, `GridMotion`) |
+| Icons | `react-icons` |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 18 or newer, plus npm
+- A free [Clerk](https://clerk.com) account (for the publishable key)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/Weppman/proxy-site-wepman.git
+cd proxy-site-wepman
+npm install
+```
 
-### `npm run eject`
+### Environment variables
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Create a `.env` file in the project root:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```env
+REACT_APP_CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxxxxxxxxx
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Get the key from your Clerk dashboard under **API Keys**. `.env` is already in `.gitignore`, so it won't be committed.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Run it
 
-## Learn More
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Then open <http://localhost:3000>.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Usage
 
-### Code Splitting
+1. Open the menu and go to **Order → Select Cards** (`/projects/featured`).
+2. Paste a decklist, one card per line:
+   ```
+   4 Lightning Bolt
+   1x Sol Ring
+   Counterspell
+   Island:10
+   ```
+3. Click **Parse Decklist**.
+4. Use the dropdown under each card to change which printing (set) you want.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Project Structure
 
-### Analyzing the Bundle Size
+```
+src/
+├── App.js                    # Routes + animated background
+├── ToolBar.js                # Navigation menu config
+├── index.js                  # Entry point, wraps the app in ClerkProvider
+├── auth/
+│   ├── ClerkSignIn.js        # Sign-in page
+│   ├── UserContext.js        # User context provider + useUserContext hook
+│   └── UserDashboard.js      # Signed-in user view + sign-out
+├── card-display-page/
+│   ├── cardDisplayPage.js    # Decklist parser & printing picker
+│   ├── Card.js / Select.js   # Small UI building blocks
+│   └── *.css
+├── react-bits/
+│   ├── CardNav.js            # Animated nav bar (React Bits)
+│   └── GridMotion.js         # Animated card grid background (React Bits)
+└── utility-classes/
+    └── cardFetcher.js        # Random-card fetching with retries
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Routes
 
-### Making a Progressive Web App
+| Path | Page |
+|------|------|
+| `/projects/featured` | Decklist parser / card selection |
+| `/about/company`, `/about/careers` | Placeholder |
+| `/projects/case-studies` | Placeholder |
+| `/contact/email`, `/contact/twitter`, `/contact/linkedin` | Placeholder |
+| `*` | Home page |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Scripts
 
-### Advanced Configuration
+| Command | What it does |
+|---------|--------------|
+| `npm start` | Runs the dev server at `localhost:3000` |
+| `npm run build` | Creates a production build in `/build` |
+| `npm test` | Runs tests in watch mode |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Roadmap
 
-### Deployment
+- [x] Animated nav and background
+- [x] Clerk setup
+- [x] Decklist parsing with printing selection
+- [ ] Add sign-in and the user dashboard to the routes
+- [ ] Export selected cards to a printable PDF sheet (3×3, real card size)
+- [ ] Save decklists to a user account
+- [ ] Replace placeholder pages
+- [ ] Space out Scryfall requests (Scryfall asks for 50–100 ms between calls)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Acknowledgements
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Card data and images from [Scryfall](https://scryfall.com). This project is not produced by or endorsed by Scryfall.
+- UI components adapted from [React Bits](https://reactbits.dev).
+- Magic: The Gathering is © Wizards of the Coast. This is an unofficial fan project. Proxies are for personal playtesting only and must not be sold.
